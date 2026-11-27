@@ -1,0 +1,13 @@
+# Bewusst OHNE torch/torchvision (kommt aus dem NGC-Image).
+# Versionen nach dem Spike auf der Spark pinnen.
+diffusers>=0.35
+transformers>=4.50
+accelerate>=1.0
+safetensors
+sentencepiece
+protobuf
+imageio
+imageio-ffmpeg
+soundfile
+scipy
+kokoro>=0.9

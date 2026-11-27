@@ -1,0 +1,53 @@
+# Modellkatalog. Das "params"-Schema wird vom Gateway validiert und vom UI zum Formular-Bau genutzt.
+# Neues Modell: Eintrag hinzufuegen + ggf. Adapter in worker/adapters/ ergaenzen und in worker/adapters/__init__.py registrieren.
+models:
+  - id: flux-schnell
+    type: image
+    title: FLUX.1 schnell
+    adapter: image_flux
+    repo: black-forest-labs/FLUX.1-schnell   # Apache-2.0
+    gpu_mem_gb: 40
+    params:
+      prompt:   {type: string, required: true, multiline: true, max_length: 2000, label: Prompt}
+      width:    {type: integer, default: 1024, min: 256, max: 1536, step: 64, label: Breite}
+      height:   {type: integer, default: 1024, min: 256, max: 1536, step: 64, label: Hoehe}
+      steps:    {type: integer, default: 4, min: 1, max: 12, label: Steps}
+      seed:     {type: integer, default: null, min: 0, max: 4294967295, label: Seed (leer = zufaellig)}
+
+  - id: ltx-video
+    type: video
+    title: LTX-Video
+    adapter: video_ltx
+    repo: Lightricks/LTX-Video
+    gpu_mem_gb: 50
+    params:
+      prompt:      {type: string, required: true, multiline: true, max_length: 2000, label: Prompt}
+      negative_prompt: {type: string, default: "worst quality, inconsistent motion, blurry, jittery, distorted", max_length: 1000, label: Negativ-Prompt}
+      width:       {type: integer, default: 704, min: 256, max: 1280, step: 32, label: Breite}
+      height:      {type: integer, default: 480, min: 256, max: 768, step: 32, label: Hoehe}
+      num_frames:  {type: integer, default: 97, min: 9, max: 161, step: 8, label: Frames (8n+1)}
+      fps:         {type: integer, default: 24, min: 8, max: 30, label: FPS}
+      steps:       {type: integer, default: 30, min: 8, max: 60, label: Steps}
+      seed:        {type: integer, default: null, min: 0, max: 4294967295, label: Seed}
+
+  - id: kokoro
+    type: tts
+    title: Kokoro TTS
+    adapter: tts_kokoro
+    repo: hexgrad/Kokoro-82M
+    gpu_mem_gb: 2
+    params:
+      text:  {type: string, required: true, multiline: true, max_length: 5000, label: Text}
+      voice: {type: enum, default: af_heart, options: [af_heart, af_bella, af_nicole, am_adam, am_michael, bf_emma, bm_george], label: Stimme}
+      speed: {type: number, default: 1.0, min: 0.5, max: 2.0, step: 0.1, label: Tempo}
+
+  - id: musicgen-medium
+    type: music
+    title: MusicGen medium
+    adapter: music_musicgen
+    repo: facebook/musicgen-medium     # Gewichte CC-BY-NC 4.0: nicht kommerziell!
+    gpu_mem_gb: 12
+    params:
+      prompt:   {type: string, required: true, multiline: true, max_length: 500, label: Beschreibung}
+      duration: {type: integer, default: 15, min: 5, max: 30, label: Dauer (s)}
+      seed:     {type: integer, default: null, min: 0, max: 4294967295, label: Seed}

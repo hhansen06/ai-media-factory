@@ -1,0 +1,17 @@
+{$SITE_ADDRESS::80} {
+	encode zstd gzip
+
+	@api path /v1/* /healthz /docs /openapi.json
+	handle @api {
+		reverse_proxy gateway:8000 {
+			flush_interval -1
+			transport http {
+				response_header_timeout 0
+			}
+		}
+	}
+
+	handle {
+		reverse_proxy frontend:80
+	}
+}
